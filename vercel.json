@@ -1,0 +1,19 @@
+{
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/halu", "status": 308, "headers": { "Location": "/halu/" } },
+    { "src": "/halu/", "dest": "http://134.185.114.30/taxai/halu" },
+    { "src": "/halu/(.*)", "dest": "http://134.185.114.30/taxai/$1" },
+    { "src": "/s1/(.*)", "dest": "http://134.185.114.30/taxai/$1" },
+    { "src": "/s2/(.*)", "dest": "http://144.24.0.157:8081/$1" },
+    { "src": "/s3/(.*)", "dest": "http://132.226.103.149:8081/$1" },
+    { "src": "/s4/(.*)", "dest": "https://132.226.103.149:8443/$1" },
+    { "src": "/s5/(.*)", "dest": "https://132.226.103.149:8444/$1" },
+    { "src": "/s6", "status": 308, "headers": { "Location": "/s6/" } },
+    { "src": "/s6/", "dest": "https://144.24.0.157/taxaiwin/app" },
+    { "src": "/s6/(.*)", "dest": "https://144.24.0.157/taxaiwin/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
