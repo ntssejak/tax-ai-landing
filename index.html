@@ -4,16 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taxpert_AI</title>
-<!-- 2026-12-05: 별도 정적 랜딩 철수 — https://ntssejak.github.io/tax-ai-landing/ 접속 시
-     서버 셸 랜딩(상단 파란 로그인·설정 판넬 + 카드)을 즉시 iframe으로 표시해 서버 1~5·Vercel 랜딩과 통일(사용자 지시).
-     iframe은 HTTPS(https://dctaxai.vercel.app/)로 연결 — github.io(HTTPS)의 혼합콘텐츠 차단 없음.
-     이전 정적 랜딩 원본: V:\Tax_AI_Linux_배포\backup\2026-12-05_GitHub랜딩_셸통일_이전\index.html -->
+<!-- 2026-12-05: 셸 통일 중계 페이지 — 이 파일 1개가 두 출처에 배포됨.
+     · Vercel 루트(dctaxai.vercel.app, git 연동 자동배포) → iframe "/s1/" (vercel.json 프록시)
+     · GitHub Pages(github.io) → iframe "https://dctaxai.vercel.app/" (HTTPS라 혼합콘텐츠 없음)
+     ⚠ 주의: Vercel에 배포되는 이 파일이 dctaxai.vercel.app를 iframe하면 자기재귀 → 백화면 사고
+     (2026-12-05 실측). hostname 분기로 두 출처를 구분한다.
+     이전 정적 랜딩 원본: backup\2026-12-05_GitHub랜딩_셸통일_이전\index.html -->
 <style>
 html, body { margin: 0; height: 100%; overflow: hidden; background: #f4f5f7; }
 #shell { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
 </style>
 </head>
 <body>
-<iframe id="shell" src="https://dctaxai.vercel.app/" title="Tax AI"></iframe>
+<iframe id="shell" title="Tax AI"></iframe>
+<script>
+document.getElementById('shell').src =
+  location.hostname.endsWith('.vercel.app') ? '/s1/' : 'https://dctaxai.vercel.app/';
+</script>
 </body>
 </html>
